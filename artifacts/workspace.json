@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid72144",
+  "B": "/home/dev/feedback/uid72144",
+  "sha": "eac08eefe625f36dc36a178fc8ff8a24c1159097",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "Zulko",
+    "repo": "moviepy",
+    "sha": "eac08eefe625f36dc36a178fc8ff8a24c1159097"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "moviepy",
+    "cloneUrl": "https://github.com/RobertaWilde/moviepy.git"
+  },
+  "at": "2026-12-07T17:03:56.805Z"
+}

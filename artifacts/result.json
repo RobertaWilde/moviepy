@@ -1,0 +1,24 @@
+{
+  "uid": "72144",
+  "harness": "Codex CLI",
+  "snapshotUrl": "https://github.com/RobertaWilde/moviepy/commit/eac08eefe625f36dc36a178fc8ff8a24c1159097",
+  "harnessVersion": "codex-cli 0.167.2",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "operatingSystemCell": [
+    "MacOS/Linux"
+  ],
+  "outputDirectory": "/home/dev/feedback/uid72144",
+  "wslDistro": "Ubuntu-26.04",
+  "B": {
+    "success": true,
+    "side": "B",
+    "distro": "Ubuntu-26.04",
+    "sessionId": "01a24dc6-7994-7803-807d-8056b6510c0e",
+    "turnId": "01a24dc6-79af-7f73-9b1b-ece1ba85c24b",
+    "commitSha": "af54a82987f909b3b081f106bbc9e9015c4d277f",
+    "commitUrl": "https://github.com/RobertaWilde/moviepy/commit/af54a82987f909b3b081f106bbc9e9015c4d277f",
+    "remoteBranch": "72144-B",
+    "tracePath": "/home/dev/feedback/uid72144/artifacts/trace.jsonl",
+    "attempts": 1
+  }
+}

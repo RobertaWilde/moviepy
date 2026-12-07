@@ -51,6 +51,49 @@ def test_audioclip_io(util):
     assert (output_array[len(input_array) :] == 0).all()
 
 
+def test_audioarrayclip_one_dimensional_mono_has_consistent_channels():
+    waveform = np.linspace(-0.5, 0.5, 100, dtype=np.float64)
+    clip = AudioArrayClip(waveform, fps=100)
+
+    assert clip.nchannels == 1
+    assert clip.array.shape == (100, 1)
+
+    scalar_frame = clip.get_frame(0)
+    assert scalar_frame.shape == (1,)
+
+    vector_times = np.array([0.0, 0.1, 0.99])
+    vector_frame = clip.get_frame(vector_times)
+    assert vector_frame.shape == (3, 1)
+    np.testing.assert_allclose(vector_frame[:, 0], waveform[[0, 10, 99]])
+
+    chunks = list(clip.iter_chunks(chunksize=32, fps=100, logger=None))
+    assert chunks
+    assert all(chunk.ndim == 2 and chunk.shape[1] == 1 for chunk in chunks)
+    assert sum(len(chunk) for chunk in chunks) == len(waveform)
+
+
+def test_composite_audioclip_one_dimensional_mono_frames():
+    fps = 22050
+    duration = 0.1
+    clip = AudioClip(
+        lambda t: np.sin(440 * 2 * np.pi * t),
+        duration=duration,
+        fps=fps,
+    ).with_start(0.0)
+    composite = CompositeAudioClip([clip])
+    times = np.arange(0.0, duration, 1.0 / fps)
+
+    frame = composite.get_frame(times)
+    assert frame.shape == (len(times), 1)
+    np.testing.assert_allclose(frame[:, 0], np.sin(440 * 2 * np.pi * times), atol=1e-12)
+
+    sound_array = composite.to_soundarray(fps=fps)
+    assert sound_array.shape == (len(times), 1)
+    np.testing.assert_allclose(
+        sound_array[:, 0], np.sin(440 * 2 * np.pi * times), atol=1e-12
+    )
+
+
 def test_concatenate_audioclips_render(util, mono_wave):
     """Concatenated AudioClips through ``concatenate_audioclips`` should return
     a clip that can be rendered to a file.

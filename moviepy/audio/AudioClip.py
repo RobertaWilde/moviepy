@@ -333,9 +333,19 @@ class AudioArrayClip(AudioClip):
 
     def __init__(self, array, fps):
         Clip.__init__(self)
+        array = np.asarray(array)
+        if array.ndim == 1:
+            array = array[:, np.newaxis]
+        elif array.ndim != 2:
+            raise ValueError(
+                "AudioArrayClip expects a one-dimensional waveform or a "
+                "two-dimensional array with shape (n_samples, n_channels)."
+            )
+
         self.array = array
         self.fps = fps
-        self.duration = 1.0 * len(array) / fps
+        self.nchannels = array.shape[1]
+        self.duration = float(array.shape[0]) / fps
 
         def frame_function(t):
             """Complicated, but must be able to handle the case where t
@@ -344,18 +354,17 @@ class AudioArrayClip(AudioClip):
             if isinstance(t, np.ndarray):
                 array_inds = np.round(self.fps * t).astype(int)
                 in_array = (array_inds >= 0) & (array_inds < len(self.array))
-                result = np.zeros((len(t), 2))
+                result = np.zeros((len(t), self.nchannels), dtype=self.array.dtype)
                 result[in_array] = self.array[array_inds[in_array]]
                 return result
             else:
                 i = int(self.fps * t)
                 if i < 0 or i >= len(self.array):
-                    return 0 * self.array[0]
+                    return np.zeros(self.nchannels, dtype=self.array.dtype)
                 else:
                     return self.array[i]
 
         self.frame_function = frame_function
-        self.nchannels = len(list(self.get_frame(0)))
 
 
 class CompositeAudioClip(AudioClip):
@@ -406,16 +415,37 @@ class CompositeAudioClip(AudioClip):
         """Renders a frame for the composition for the time ``t``."""
         played_parts = [clip.is_playing(t) for clip in self.clips]
 
-        sounds = [
-            clip.get_frame(t - clip.start) * np.array([part]).T
-            for clip, part in zip(self.clips, played_parts)
-            if (part is not False)
-        ]
-
         if isinstance(t, np.ndarray):
             zero = np.zeros((len(t), self.nchannels))
+            sounds = []
+            for clip, part in zip(self.clips, played_parts):
+                if part is False:
+                    continue
+
+                frame = np.asarray(clip.get_frame(t - clip.start))
+                if frame.ndim == 1:
+                    frame = frame[:, np.newaxis]
+                elif frame.ndim == 2 and frame.shape == (1, len(t)):
+                    frame = frame.T
+
+                mask = np.asarray(part)
+                if mask.ndim == 1:
+                    mask = mask[:, np.newaxis]
+                sounds.append(frame * mask)
+
+            return zero + sum(sounds)
+
         else:
             zero = np.zeros(self.nchannels)
+            sounds = []
+            for clip, part in zip(self.clips, played_parts):
+                if part is False:
+                    continue
+
+                frame = np.asarray(clip.get_frame(t - clip.start))
+                if frame.ndim == 0:
+                    frame = frame.reshape(1)
+                sounds.append(frame * np.asarray(part))
 
         return zero + sum(sounds)
 

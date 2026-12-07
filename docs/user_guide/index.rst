@@ -18,4 +18,5 @@ For a full overview of MoviePy, see the :ref:`reference_manual`.
    modifying
    create_effects
    compositing
+   audio_alignment
    rendering

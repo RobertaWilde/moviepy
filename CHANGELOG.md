@@ -20,6 +20,15 @@ This mean you need to specifically set `bg_color=None` if you want to generate a
 
 ### Added
 - Possibility to select audio track when reading a file (#2429)
+- Multi-track audio alignment toolkit (`moviepy.audio.tools.alignment`): FFT
+  waveform cross-correlation offset estimation with per-segment offsets and
+  confidence scores, a pre-composition track/segment/offset/confidence table,
+  and offset compensation via aligned `CompositeAudioClip`; robust to silent
+  tracks, differing segment lengths, offsets longer than a segment and mixed
+  sample rates (10-minute dual-track alignment under 3 s). Also fixes
+  one-dimensional mono `AudioArrayClip` frame shapes and mono summation in
+  `CompositeAudioClip`, and preserves the reference timeline duration when
+  compensated segments move to negative starts.
 
 ### Changed 
 - Rewrite FFmpegInfosParser to use indentation and block extractions instead of a state machine (PR #2470)

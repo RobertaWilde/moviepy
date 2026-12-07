@@ -10,6 +10,21 @@ from moviepy.audio.AudioClip import (
     concatenate_audioclips,
 )
 from moviepy.audio.io.AudioFileClip import AudioFileClip
+from moviepy.audio.tools.alignment import (
+    AlignmentEntry,
+    AlignmentResult,
+    AlignmentSegment,
+    AlignmentTable,
+    AlignmentTrack,
+    OffsetEstimate,
+    align_audio_tracks,
+    align_multitrack,
+    align_tracks,
+    apply_alignment,
+    build_aligned_composite,
+    compute_alignment_table,
+    estimate_offset,
+)
 from moviepy.Effect import Effect
 from moviepy.tools import convert_to_seconds
 from moviepy.version import __version__
@@ -59,6 +74,19 @@ __all__ = [
     "CompositeAudioClip",
     "concatenate_audioclips",
     "AudioFileClip",
+    "AlignmentTable",
+    "AlignmentEntry",
+    "AlignmentSegment",
+    "AlignmentTrack",
+    "AlignmentResult",
+    "OffsetEstimate",
+    "compute_alignment_table",
+    "align_tracks",
+    "align_multitrack",
+    "align_audio_tracks",
+    "apply_alignment",
+    "build_aligned_composite",
+    "estimate_offset",
     "Effect",
     "vfx",
     "afx",
